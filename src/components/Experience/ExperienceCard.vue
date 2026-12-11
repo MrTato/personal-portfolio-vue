@@ -10,7 +10,6 @@ defineProps({ job: { type: Object, required: true } })
       <h2 class="mb-2.5 text-[22px] leading-[1.2] font-bold tracking-tight">
         {{ job.company }} — {{ job.role }}
       </h2>
-      <h3 class="text-base font-bold text-[#ff8000]">Selected contributions:</h3>
       <ul class="list-disc pl-5 text-base leading-relaxed text-gray-300 marker:text-[#ff8000]">
         <li v-for="contribution in job.contributions" :key="contribution">
           {{ contribution }}
