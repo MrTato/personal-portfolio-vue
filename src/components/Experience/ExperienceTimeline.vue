@@ -16,7 +16,7 @@ defineProps({ jobs: { type: Array, required: true } })
         aria-hidden="true"
       ></span>
       <p
-        class="pt-4 text-base font-semibold whitespace-nowrap max-[1050px]:min-h-9 max-[1050px]:empty:hidden"
+        class="pt-4 text-sm leading-relaxed font-semibold max-[1050px]:min-h-9 max-[1050px]:empty:hidden"
       >
         {{ job.period }}
       </p>
