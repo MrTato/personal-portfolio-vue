@@ -42,37 +42,37 @@ import { experience } from '@/data/experience'
 <style scoped>
 .experience {
   width: 100%;
-  padding: 76px 3.2% 86px;
+  padding: 50px 5% 68px;
   background: radial-gradient(ellipse at 75% 40%, #151515 0%, #0b0b0b 70%);
   color: #f5f5f5;
 }
 
 .experience-layout {
   display: grid;
-  grid-template-columns: minmax(270px, 0.33fr) minmax(0, 1fr);
-  gap: 36px;
-  max-width: 1600px;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .experience-intro {
-  padding-top: 16px;
+  padding-top: 0;
 }
 
 .eyebrow {
-  margin-bottom: 18px;
-  color: #c9c9c9;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.32em;
+  margin-bottom: 8px;
+  color: #fb923c;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
 }
 
 h1 {
-  font-size: clamp(42px, 4.2vw, 72px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.045em;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
 h1 span,
@@ -81,32 +81,33 @@ h3 {
 }
 
 .accent-rule {
-  width: 112px;
-  height: 5px;
-  margin: 34px 0 30px;
+  width: 64px;
+  height: 3px;
+  margin: 24px 0;
   background: #ff8000;
 }
 
 .introduction {
   max-width: 380px;
-  font-size: clamp(20px, 1.8vw, 28px);
-  line-height: 1.4;
+  font-size: 16px;
+  color: #d1d5db;
+  line-height: 1.625;
 }
 
 .timeline-entry {
   position: relative;
   display: grid;
-  grid-template-columns: 142px minmax(0, 1fr);
-  gap: 20px;
-  padding: 0 0 26px 36px;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 0 20px 24px;
 }
 
 .timeline-entry:not(:last-child)::before {
   position: absolute;
-  top: 42px;
-  bottom: -42px;
+  top: 28px;
+  bottom: -28px;
   left: 0;
-  width: 3px;
+  width: 2px;
   background: #ff8000;
   content: '';
 }
@@ -117,84 +118,81 @@ h3 {
 
 .timeline-marker {
   position: absolute;
-  top: 30px;
-  left: -11px;
-  width: 26px;
-  height: 26px;
-  border: 6px solid #ff8000;
+  top: 20px;
+  left: -7px;
+  width: 16px;
+  height: 16px;
+  border: 4px solid #ff8000;
   border-radius: 50%;
   background: #0b0b0b;
 }
 
 .period {
-  padding-top: 26px;
-  font-size: 22px;
+  padding-top: 16px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .experience-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(200px, 0.44fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
-  min-height: 184px;
-  padding: 20px 24px 26px;
-  border: 1px solid #555;
-  border-radius: 22px;
-  background: linear-gradient(125deg, #242424, #1b1b1b);
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #343434;
+  border-radius: 12px;
+  background: linear-gradient(125deg, #181818, #101010);
   box-shadow: inset 0 1px 0 #ffffff05;
 }
 
 h2 {
   margin-bottom: 10px;
-  font-size: clamp(22px, 1.8vw, 30px);
-  font-weight: 750;
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
 
 h3 {
-  font-size: clamp(19px, 1.5vw, 24px);
+  font-size: 16px;
   font-weight: 700;
 }
 
 .contributions {
-  padding-left: 34px;
+  padding-left: 20px;
   list-style: disc;
-  font-size: clamp(18px, 1.5vw, 24px);
-  line-height: 1.3;
+  font-size: 16px;
+  color: #d1d5db;
+  line-height: 1.625;
 }
 
 .contributions li::marker {
   color: #ff8000;
-  font-size: 1.2em;
+  font-size: 1em;
 }
 
 .technologies {
   display: flex;
   flex-wrap: wrap;
   align-content: center;
-  justify-content: center;
-  gap: 16px 12px;
-  min-height: 116px;
-  padding-left: 24px;
-  border-left: 1px solid #999;
+  justify-content: flex-start;
+  gap: 8px;
 }
 
 .technologies li {
-  padding: 3px 16px;
-  border: 2px solid #ff8000;
+  padding: 3px 10px;
+  border: 1px solid #b85c00;
   border-radius: 999px;
-  font-size: 18px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
 }
 
-@media (max-width: 1250px) {
+@media (max-width: 1050px) {
   .experience-layout {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 28px;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 32px;
   }
 
   .timeline-entry {
@@ -203,7 +201,7 @@ h3 {
   }
 
   .period {
-    min-height: 46px;
+    min-height: 36px;
   }
 
   .period:empty {
@@ -212,21 +210,19 @@ h3 {
 
   .experience-card {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 16px;
   }
 
   .technologies {
     justify-content: flex-start;
     min-height: auto;
-    padding: 18px 0 0;
-    border-top: 1px solid #666;
-    border-left: 0;
+    padding: 0;
   }
 }
 
 @media (max-width: 760px) {
   .experience {
-    padding: 36px 24px 54px;
+    padding: 30px 20px 45px;
   }
 
   .experience-layout {
@@ -239,7 +235,7 @@ h3 {
   }
 
   h1 {
-    font-size: clamp(42px, 9vw, 64px);
+    font-size: 30px;
   }
 
   .introduction {
@@ -247,7 +243,7 @@ h3 {
   }
 
   .timeline {
-    margin-left: 11px;
+    margin-left: 7px;
   }
 
   .timeline-entry {
@@ -256,7 +252,7 @@ h3 {
 
   .experience-card {
     padding: 20px;
-    border-radius: 18px;
+    border-radius: 12px;
   }
 
   .technologies {
@@ -264,8 +260,8 @@ h3 {
   }
 
   .technologies li {
-    font-size: 16px;
-    padding: 4px 12px;
+    font-size: 12px;
+    padding: 3px 10px;
   }
 }
 </style>

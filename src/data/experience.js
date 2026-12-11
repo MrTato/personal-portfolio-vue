@@ -22,6 +22,8 @@ export const experience = [
   {
     company: 'OOQIA',
     role: 'Web Developer',
+    period: '2023 – 2025',
+
     contributions: [
       'Built reusable web components.',
       'Contributed to customizable websites and virtual tour applications.',
