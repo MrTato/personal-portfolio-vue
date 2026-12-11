@@ -12,7 +12,7 @@ export const projects = [
   },
   {
     slug: 'bayardos-kitchen',
-    url: 'https://bayardoskitchen.kinsta.cloud/',
+    url: 'https://blopez.siasani.com/',
     image: '/projects/cooking.png',
     name: 'Bayardo’s Kitchen',
     label: 'Web App',

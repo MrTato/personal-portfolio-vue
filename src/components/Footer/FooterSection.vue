@@ -15,6 +15,9 @@
           <RouterLink to="/projects" class="transition hover:text-orange-400">Projects</RouterLink>
         </li>
         <li>
+          <RouterLink to="/experience" class="transition hover:text-orange-400">Experience</RouterLink>
+        </li>
+        <li>
           <RouterLink to="/contact" class="transition hover:text-orange-400">Contact</RouterLink>
         </li>
         <li><RouterLink to="/about" class="transition hover:text-orange-400">About</RouterLink></li>
