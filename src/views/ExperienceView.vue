@@ -3,34 +3,70 @@ import { experience } from '@/data/experience'
 </script>
 
 <template>
-  <section class="experience" aria-labelledby="experience-title">
-    <div class="experience-layout">
-      <div class="experience-intro">
-        <p class="eyebrow">Experience</p>
-        <h1 id="experience-title">Experience<br />in <span>Practice</span></h1>
-        <div class="accent-rule" aria-hidden="true"></div>
-        <p class="introduction">
+  <section
+    class="w-full bg-[radial-gradient(ellipse_at_75%_40%,#151515_0%,#0b0b0b_70%)] px-[5%] pt-[50px] pb-[68px] text-[#f5f5f5] max-[760px]:px-5 max-[760px]:pt-[30px] max-[760px]:pb-[45px]"
+    aria-labelledby="experience-title"
+  >
+    <div
+      class="mx-auto grid max-w-[1200px] grid-cols-[260px_minmax(0,1fr)] gap-10 max-[1050px]:grid-cols-[230px_minmax(0,1fr)] max-[1050px]:gap-8 max-[760px]:grid-cols-1 max-[760px]:gap-10"
+    >
+      <div>
+        <p class="mb-2 text-sm font-normal tracking-wide text-orange-400 uppercase">Experience</p>
+        <h1
+          id="experience-title"
+          class="text-5xl leading-tight font-bold tracking-tight max-[760px]:text-3xl"
+        >
+          Experience<br />in <span class="text-[#ff8000]">Practice</span>
+        </h1>
+        <div class="my-6 h-[3px] w-16 bg-[#ff8000]" aria-hidden="true"></div>
+        <p class="max-w-[380px] text-base leading-relaxed text-gray-300 max-[760px]:max-w-[500px]">
           6 years of experience building data and web solutions that turn real needs into reliable,
           scalable software.
         </p>
       </div>
 
-      <ol class="timeline" aria-label="Professional experience">
-        <li v-for="job in experience" :key="job.company" class="timeline-entry">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <p class="period">{{ job.period }}</p>
-          <article class="experience-card">
-            <div class="job-details">
-              <h2>{{ job.company }} — {{ job.role }}</h2>
-              <h3>Selected contributions:</h3>
-              <ul class="contributions">
+      <ol class="max-[760px]:ml-[7px]" aria-label="Professional experience">
+        <li
+          v-for="job in experience"
+          :key="job.company"
+          class="relative grid grid-cols-[104px_minmax(0,1fr)] gap-4 pb-5 pl-6 before:absolute before:top-7 before:-bottom-7 before:left-0 before:w-0.5 before:bg-[#ff8000] before:content-[''] last:pb-0 last:before:hidden max-[1050px]:grid-cols-1 max-[1050px]:gap-3 max-[760px]:pl-[26px]"
+        >
+          <span
+            class="absolute top-5 -left-[7px] size-4 rounded-full border-4 border-[#ff8000] bg-[#0b0b0b]"
+            aria-hidden="true"
+          ></span>
+          <p
+            class="pt-4 text-base font-semibold whitespace-nowrap max-[1050px]:min-h-9 max-[1050px]:empty:hidden"
+          >
+            {{ job.period }}
+          </p>
+          <article
+            class="grid grid-cols-1 items-center gap-4 rounded-xl border border-[#343434] bg-[linear-gradient(125deg,#181818,#101010)] p-5 shadow-[inset_0_1px_0_#ffffff05]"
+          >
+            <div>
+              <h2 class="mb-2.5 text-[22px] leading-[1.2] font-bold tracking-tight">
+                {{ job.company }} — {{ job.role }}
+              </h2>
+              <h3 class="text-base font-bold text-[#ff8000]">Selected contributions:</h3>
+              <ul
+                class="list-disc pl-5 text-base leading-relaxed text-gray-300 marker:text-[#ff8000]"
+              >
                 <li v-for="contribution in job.contributions" :key="contribution">
                   {{ contribution }}
                 </li>
               </ul>
             </div>
-            <ul class="technologies" :aria-label="`${job.company} technologies`">
-              <li v-for="technology in job.technologies" :key="technology">{{ technology }}</li>
+            <ul
+              class="flex flex-wrap content-center justify-start gap-2 max-[760px]:gap-2.5"
+              :aria-label="`${job.company} technologies`"
+            >
+              <li
+                v-for="technology in job.technologies"
+                :key="technology"
+                class="rounded-full border border-[#b85c00] px-2.5 py-[3px] text-xs leading-[1.25] font-semibold"
+              >
+                {{ technology }}
+              </li>
             </ul>
           </article>
         </li>
@@ -38,230 +74,3 @@ import { experience } from '@/data/experience'
     </div>
   </section>
 </template>
-
-<style scoped>
-.experience {
-  width: 100%;
-  padding: 50px 5% 68px;
-  background: radial-gradient(ellipse at 75% 40%, #151515 0%, #0b0b0b 70%);
-  color: #f5f5f5;
-}
-
-.experience-layout {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 40px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.experience-intro {
-  padding-top: 0;
-}
-
-.eyebrow {
-  margin-bottom: 8px;
-  color: #fb923c;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: 48px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-
-h1 span,
-h3 {
-  color: #ff8000;
-}
-
-.accent-rule {
-  width: 64px;
-  height: 3px;
-  margin: 24px 0;
-  background: #ff8000;
-}
-
-.introduction {
-  max-width: 380px;
-  font-size: 16px;
-  color: #d1d5db;
-  line-height: 1.625;
-}
-
-.timeline-entry {
-  position: relative;
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 16px;
-  padding: 0 0 20px 24px;
-}
-
-.timeline-entry:not(:last-child)::before {
-  position: absolute;
-  top: 28px;
-  bottom: -28px;
-  left: 0;
-  width: 2px;
-  background: #ff8000;
-  content: '';
-}
-
-.timeline-entry:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-marker {
-  position: absolute;
-  top: 20px;
-  left: -7px;
-  width: 16px;
-  height: 16px;
-  border: 4px solid #ff8000;
-  border-radius: 50%;
-  background: #0b0b0b;
-}
-
-.period {
-  padding-top: 16px;
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.experience-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  padding: 20px;
-  border: 1px solid #343434;
-  border-radius: 12px;
-  background: linear-gradient(125deg, #181818, #101010);
-  box-shadow: inset 0 1px 0 #ffffff05;
-}
-
-h2 {
-  margin-bottom: 10px;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-}
-
-h3 {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.contributions {
-  padding-left: 20px;
-  list-style: disc;
-  font-size: 16px;
-  color: #d1d5db;
-  line-height: 1.625;
-}
-
-.contributions li::marker {
-  color: #ff8000;
-  font-size: 1em;
-}
-
-.technologies {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: flex-start;
-  gap: 8px;
-}
-
-.technologies li {
-  padding: 3px 10px;
-  border: 1px solid #b85c00;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-@media (max-width: 1050px) {
-  .experience-layout {
-    grid-template-columns: 230px minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .timeline-entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .period {
-    min-height: 36px;
-  }
-
-  .period:empty {
-    display: none;
-  }
-
-  .experience-card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .technologies {
-    justify-content: flex-start;
-    min-height: auto;
-    padding: 0;
-  }
-}
-
-@media (max-width: 760px) {
-  .experience {
-    padding: 30px 20px 45px;
-  }
-
-  .experience-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-  }
-
-  .experience-intro {
-    padding-top: 0;
-  }
-
-  h1 {
-    font-size: 30px;
-  }
-
-  .introduction {
-    max-width: 500px;
-  }
-
-  .timeline {
-    margin-left: 7px;
-  }
-
-  .timeline-entry {
-    padding-left: 26px;
-  }
-
-  .experience-card {
-    padding: 20px;
-    border-radius: 12px;
-  }
-
-  .technologies {
-    gap: 10px;
-  }
-
-  .technologies li {
-    font-size: 12px;
-    padding: 3px 10px;
-  }
-}
-</style>
