@@ -16,9 +16,11 @@ defineProps({ jobs: { type: Array, required: true } })
         aria-hidden="true"
       ></span>
       <p
-        class="pt-4 text-sm leading-relaxed font-semibold max-[1050px]:min-h-9 max-[1050px]:empty:hidden"
+        class="flex w-fit flex-col pt-4 text-sm leading-relaxed font-semibold max-[1050px]:min-h-9 max-[1050px]:empty:hidden"
       >
-        {{ job.period }}
+        <span class="block whitespace-nowrap">{{ job.period.split(' – ')[0] }}</span>
+        <span class="self-center">–</span>
+        <span class="block whitespace-nowrap">{{ job.period.split(' – ')[1] }}</span>
       </p>
       <ExperienceCard :job="job" />
     </li>
