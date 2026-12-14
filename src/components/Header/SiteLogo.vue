@@ -1,5 +1,5 @@
 <template>
-  <RouterLink to="/" class="font-sans text-3xl text-orange-500">
+  <RouterLink to="/" class="shrink-0 font-sans text-xl text-orange-500">
     Bayardo <span class="text-white">López</span>
   </RouterLink>
 </template>

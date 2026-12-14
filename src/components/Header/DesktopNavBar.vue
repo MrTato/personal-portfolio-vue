@@ -1,6 +1,6 @@
 <template>
   <nav
-    class="hidden flex-row text-2xl text-orange-500 md:flex md:space-x-3 md:pl-36"
+    class="hidden flex-row items-center justify-center text-base text-orange-500 md:flex md:gap-1"
     aria-label="Main navigation"
     role="navigation"
   >

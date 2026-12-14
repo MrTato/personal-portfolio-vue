@@ -8,7 +8,7 @@ import FooterSection from './components/Footer/FooterSection.vue'
 
 <template>
   <header
-    class="flex w-full items-center justify-between p-8 md:justify-around md:bg-[#181818] md:p-4"
+    class="flex w-full items-center justify-between px-6 py-4 md:min-h-15 md:justify-center md:gap-12 md:bg-[#181818] md:px-8 md:py-2.5"
   >
     <SiteLogo />
     <!-- The mobile nav side bar controls opening and closing the menu -->

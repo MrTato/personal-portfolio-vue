@@ -70,19 +70,25 @@ export default {
 
 <style scoped>
 .hero {
-  background-image: radial-gradient(ellipse at 85% 65%, rgb(124 45 18 / 18%), transparent 55%);
+  background-image: radial-gradient(
+    ellipse 45% 40% at 60% 50%,
+    rgb(124 45 18 / 10%),
+    transparent 100%
+  );
 }
 
 .hero-portrait {
-  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent, #000 20%, #000 72%, transparent 98%),
+    linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 60%) 72%, transparent 96%);
+  mask-composite: intersect;
 }
 
 @media (min-width: 1024px) {
   .hero-portrait {
     mask-image:
-      linear-gradient(to right, transparent, #000 18%),
-      linear-gradient(to bottom, #000 80%, transparent 100%);
-    mask-composite: intersect;
+      linear-gradient(to right, transparent, #000 25%, #000 70%, transparent 98%),
+      linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 60%) 72%, transparent 96%);
   }
 }
 </style>
