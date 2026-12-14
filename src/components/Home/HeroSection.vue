@@ -34,7 +34,7 @@
       <div class="hero-portrait relative mx-auto w-full max-w-md self-end lg:max-w-none">
         <img
           :src="profileImage"
-          alt="Bayardo López, lit in orange against a dark background"
+          alt="Bayardo López"
           width="768"
           height="1024"
           fetchpriority="high"
@@ -53,7 +53,7 @@ export default {
   props: {
     profileImage: {
       type: String,
-      default: '/profile-orange.webp',
+      default: '/profile-natural-dark.webp',
     },
     headline: {
       type: String,
