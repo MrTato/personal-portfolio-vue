@@ -5,9 +5,13 @@
     role="navigation"
   >
     <HeaderLink to="/blog">Blog</HeaderLink>
+    <span aria-hidden="true" class="text-gray-500">|</span>
     <HeaderLink to="/projects">Projects</HeaderLink>
+    <span aria-hidden="true" class="text-gray-500">|</span>
     <HeaderLink to="/experience">Experience</HeaderLink>
+    <span aria-hidden="true" class="text-gray-500">|</span>
     <HeaderLink to="/contact">Contact</HeaderLink>
+    <span aria-hidden="true" class="text-gray-500">|</span>
     <HeaderLink to="/about">About</HeaderLink>
     <!-- <HeaderLink to="/services">Services</HeaderLink> -->
   </nav>

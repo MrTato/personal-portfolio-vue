@@ -11,11 +11,13 @@
         >
           {{ headline }}
         </h1>
-        <p class="mt-6 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg lg:max-w-xl">
+        <p
+          class="mx-auto mt-8 max-w-2xl text-center text-base leading-relaxed text-gray-300 sm:text-lg lg:max-w-xl"
+        >
           {{ description }}
         </p>
         <div
-          class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start"
+          class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <RouterLink
             to="/contact"

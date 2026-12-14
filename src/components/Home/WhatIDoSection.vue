@@ -1,6 +1,6 @@
 <template>
-  <section class="bg-[#0d0d0d] px-6 py-20 text-center text-white">
-    <h2 class="mb-12 text-3xl font-extrabold text-orange-400 sm:text-4xl">What I Do</h2>
+  <section class="bg-[#0d0d0d] px-6 pt-12 pb-20 text-center text-white">
+    <h2 class="mb-12 text-3xl font-extrabold text-orange-400 uppercase sm:text-4xl">What I Do</h2>
 
     <div class="grid gap-8 md:grid-cols-3">
       <!-- Frontend -->
