@@ -38,7 +38,7 @@
           width="768"
           height="1024"
           fetchpriority="high"
-          class="block aspect-[3/4] w-full object-cover"
+          class="block aspect-[3/4] w-full bg-[rgb(13,13,13)] object-cover"
         />
       </div>
     </div>
@@ -53,7 +53,7 @@ export default {
   props: {
     profileImage: {
       type: String,
-      default: '/profile-natural-dark.webp',
+      default: '/profile-natural-transparent.webp',
     },
     headline: {
       type: String,
