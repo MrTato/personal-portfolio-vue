@@ -8,23 +8,23 @@ const featuredProjects = projects
 </script>
 
 <template>
-  <section class="w-full max-w-6xl px-6 pb-20 text-white" aria-labelledby="featured-work-heading">
+  <section class="w-full max-w-4xl px-6 pb-20 text-white" aria-labelledby="featured-work-heading">
     <h2
       id="featured-work-heading"
       class="mb-12 text-center text-3xl font-extrabold text-orange-400 uppercase sm:text-4xl"
     >
       Featured work
     </h2>
-    <div class="grid gap-8 lg:auto-rows-fr">
+    <div class="grid gap-6 md:auto-rows-fr">
       <article
         v-for="project in featuredProjects"
         :key="project.slug"
-        class="overflow-hidden rounded-xl border border-white/10 bg-[#181818] lg:grid lg:min-h-96 lg:grid-cols-2"
+        class="overflow-hidden rounded-xl border border-white/10 bg-[#181818] md:grid md:min-h-80 md:grid-cols-[2fr_3fr]"
       >
         <RouterLink
           :to="{ name: 'project-detail', params: { slug: project.slug } }"
           :aria-label="`View ${project.name} case study`"
-          class="relative block h-64 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-orange-400 lg:h-auto"
+          class="relative block h-48 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-orange-400 md:h-auto"
         >
           <img
             :src="project.image"
@@ -33,17 +33,17 @@ const featuredProjects = projects
             class="absolute inset-0 h-full w-full object-cover object-top"
           />
         </RouterLink>
-        <div class="flex flex-col items-start justify-center p-6 sm:p-8">
-          <h3 class="text-3xl font-bold">
+        <div class="flex flex-col items-start justify-center p-5 sm:p-6">
+          <h3 class="text-2xl font-bold">
             {{ project.name }}
           </h3>
-          <p v-if="project.headline" class="mt-4 text-xl leading-relaxed font-semibold">
+          <p v-if="project.headline" class="mt-3 text-base leading-relaxed font-semibold">
             {{ project.headline }}
           </p>
-          <p class="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">
             {{ project.featuredDescription || project.description }}
           </p>
-          <div class="mt-6 flex flex-wrap gap-3">
+          <div class="mt-5 flex flex-wrap gap-3">
             <RouterLink
               :to="{ name: 'project-detail', params: { slug: project.slug } }"
               class="inline-flex min-h-11 items-center rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-black transition hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
