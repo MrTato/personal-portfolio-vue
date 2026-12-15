@@ -12,13 +12,11 @@
           {{ headline }}
         </h1>
         <p
-          class="mx-auto mt-8 max-w-2xl text-center text-base leading-relaxed text-gray-300 sm:text-lg lg:max-w-xl"
+          class="mx-auto mt-8 max-w-2xl text-justify text-base leading-relaxed text-gray-300 sm:text-lg lg:max-w-xl"
         >
           {{ description }}
         </p>
-        <div
-          class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
-        >
+        <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <RouterLink
             to="/contact"
             class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-orange-500 px-7 py-3 font-semibold text-black transition hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400 sm:w-auto"
