@@ -4,17 +4,17 @@ import SectionHeading from '@/components/Common/SectionHeading.vue'
 const steps = [
   {
     title: 'Discover',
-    image: '/process/discover-minimal.webp',
+    image: '/process/discover-color.webp',
     description: 'We discuss your business, challenges and goals.',
   },
   {
     title: 'Plan',
-    image: '/process/plan-minimal.webp',
+    image: '/process/plan-color.webp',
     description: 'I recommend a solution and provide a clear proposal.',
   },
   {
     title: 'Build',
-    image: '/process/build-minimal.webp',
+    image: '/process/build-color.webp',
     description: 'I design and develop your website while keeping you informed.',
   },
   {
@@ -24,7 +24,7 @@ const steps = [
   },
   {
     title: 'Support',
-    image: '/process/support-minimal.webp',
+    image: '/process/support-color.webp',
     description: 'I remain available to help your website evolve.',
   },
 ]
