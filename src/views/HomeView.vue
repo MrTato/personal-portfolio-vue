@@ -1,7 +1,7 @@
 <script setup>
 import HeroSection from '@/components/Home/HeroSection.vue'
 import WhatIDoSection from '@/components/Home/WhatIDoSection.vue'
-import SkillsSection from '@/components/Home/SkillsSection.vue'
+import WhyWorkWithMeSection from '@/components/Home/WhyWorkWithMeSection.vue'
 import FeaturedWorkSection from '@/components/Home/FeaturedWorkSection.vue'
 </script>
 
@@ -13,6 +13,6 @@ import FeaturedWorkSection from '@/components/Home/FeaturedWorkSection.vue'
 
     <FeaturedWorkSection />
 
-    <SkillsSection class="w-screen max-w-6xl" />
+    <WhyWorkWithMeSection />
   </section>
 </template>
