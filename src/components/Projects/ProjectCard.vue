@@ -25,6 +25,12 @@ defineProps({ project: { type: Object, required: true } })
           {{ project.name }}
         </RouterLink>
       </h2>
+      <p
+        v-if="project.independent"
+        class="text-xs font-semibold tracking-wide text-orange-400 uppercase"
+      >
+        Independent project
+      </p>
       <p class="text-sm leading-relaxed text-gray-300">{{ project.description }}</p>
       <div class="mt-auto flex flex-wrap gap-3 pt-2">
         <RoundedLink

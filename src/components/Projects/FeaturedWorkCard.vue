@@ -27,6 +27,12 @@ defineProps({ project: { type: Object, required: true } })
       <h3 class="text-2xl font-bold">
         {{ project.name }}
       </h3>
+      <p
+        v-if="project.independent"
+        class="mt-3 text-xs font-semibold tracking-wide text-orange-400 uppercase"
+      >
+        Independent project
+      </p>
       <p v-if="project.headline" class="mt-3 text-base leading-relaxed font-semibold">
         {{ project.headline }}
       </p>
