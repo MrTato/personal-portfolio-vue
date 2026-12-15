@@ -17,18 +17,19 @@
           {{ description }}
         </p>
         <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <RouterLink
+          <RoundedLink
             to="/contact"
-            class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-orange-500 px-7 py-3 font-semibold text-black transition hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400 sm:w-auto"
+            class="inline-flex min-h-12 w-full items-center justify-center px-7 py-3 font-semibold sm:w-auto"
           >
             Get a Free Quote
-          </RouterLink>
-          <RouterLink
+          </RoundedLink>
+          <RoundedLink
             to="/projects"
-            class="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-orange-500 px-7 py-3 font-semibold text-orange-400 transition hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400 sm:w-auto"
+            class="inline-flex min-h-12 w-full items-center justify-center px-7 py-3 font-semibold sm:w-auto"
+            variant="outline"
           >
             View My Work
-          </RouterLink>
+          </RoundedLink>
         </div>
       </div>
       <div class="hero-portrait relative mx-auto w-full max-w-md self-end lg:max-w-none">
@@ -46,10 +47,10 @@
 </template>
 
 <script>
-import { RouterLink } from 'vue-router'
+import RoundedLink from '@/components/Common/RoundedLink.vue'
 
 export default {
-  components: { RouterLink },
+  components: { RoundedLink },
   props: {
     profileImage: {
       type: String,

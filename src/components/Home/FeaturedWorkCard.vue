@@ -1,4 +1,6 @@
 <script setup>
+import RoundedLink from '@/components/Common/RoundedLink.vue'
+
 import { RouterLink } from 'vue-router'
 
 defineProps({ project: { type: Object, required: true } })
@@ -31,12 +33,12 @@ defineProps({ project: { type: Object, required: true } })
         {{ project.featuredDescription || project.description }}
       </p>
       <div class="mt-5 flex flex-wrap gap-3">
-        <RouterLink
+        <RoundedLink
           :to="{ name: 'project-detail', params: { slug: project.slug } }"
-          class="inline-flex min-h-11 items-center rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-black transition hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+          class="inline-flex min-h-11 items-center px-5 py-2 text-sm font-semibold"
         >
           View Case Study
-        </RouterLink>
+        </RoundedLink>
         <a
           :href="project.url"
           target="_blank"

@@ -15,7 +15,9 @@
           <RouterLink to="/projects" class="transition hover:text-orange-400">Projects</RouterLink>
         </li>
         <li>
-          <RouterLink to="/experience" class="transition hover:text-orange-400">Experience</RouterLink>
+          <RouterLink to="/experience" class="transition hover:text-orange-400"
+            >Experience</RouterLink
+          >
         </li>
         <li>
           <RouterLink to="/contact" class="transition hover:text-orange-400">Contact</RouterLink>
@@ -62,12 +64,9 @@
     <!-- Contact CTA -->
     <div class="md:col-span-1">
       <h3 class="mb-2 text-xl font-bold text-white">Let’s work together</h3>
-      <RouterLink
-        to="/contact"
-        class="mt-2 inline-block rounded border border-orange-500 px-4 py-2 text-orange-500 transition hover:bg-orange-500 hover:text-black"
-      >
+      <RoundedLink to="/contact" class="mt-2 inline-block px-4 py-2" variant="outline">
         Get in Touch
-      </RouterLink>
+      </RoundedLink>
     </div>
 
     <!-- Full Width Section -->
@@ -93,7 +92,10 @@
 </template>
 
 <script>
+import RoundedLink from '@/components/Common/RoundedLink.vue'
+
 export default {
+  components: { RoundedLink },
   name: 'FooterSection',
   data() {
     return {

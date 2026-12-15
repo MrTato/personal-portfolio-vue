@@ -1,3 +1,7 @@
+<script setup>
+import RoundedLink from '@/components/Common/RoundedLink.vue'
+</script>
+
 <template>
   <section
     class="flex flex-col-reverse items-center justify-between gap-10 px-6 py-12 text-white md:flex-row md:gap-16 md:px-16 lg:px-32"
@@ -14,12 +18,9 @@
         real-world problems. With a background in Python and JavaScript, I translate ideas into
         clean code and seamless experiences.
       </p>
-      <router-link
-        to="/contact"
-        class="inline-block rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
-      >
+      <RoundedLink to="/contact" class="inline-block px-6 py-3 text-sm font-semibold">
         Contact Me
-      </router-link>
+      </RoundedLink>
     </div>
 
     <!-- Image Section -->

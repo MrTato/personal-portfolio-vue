@@ -33,16 +33,16 @@
             {{ slide.description }}
           </p>
 
-          <RouterLink
+          <RoundedLink
             :to="`/blog/${slide.slug}`"
-            class="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-2 text-sm font-semibold text-white shadow-lg transition duration-300 ease-in-out hover:bg-orange-600 hover:shadow-xl active:scale-95"
+            class="group inline-flex items-center gap-2 px-6 py-2 text-sm font-semibold shadow-lg duration-300 ease-in-out hover:shadow-xl active:scale-95"
           >
             Read Full Post
             <font-awesome-icon
               :icon="['fas', 'arrow-right']"
               class="transition-transform duration-300 group-hover:translate-x-1"
             />
-          </RouterLink>
+          </RoundedLink>
         </div>
       </article>
     </div>
@@ -72,7 +72,10 @@
 </template>
 
 <script>
+import RoundedLink from '@/components/Common/RoundedLink.vue'
+
 export default {
+  components: { RoundedLink },
   props: {
     slides: {
       type: Array,
