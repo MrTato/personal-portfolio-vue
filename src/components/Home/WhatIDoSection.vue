@@ -12,24 +12,28 @@ const services = [
     description:
       'Give customers a professional place to discover your business, explore your services and get in touch.',
     icon: faGlobe,
+    iconColor: 'text-blue-400',
   },
   {
     title: 'Improve your existing website',
     description:
       'Modernize your website with a better design, stronger performance and a more intuitive customer experience.',
     icon: faWandMagicSparkles,
+    iconColor: 'text-purple-400',
   },
   {
     title: 'Sell your products online',
     description:
       'Create a digital catalog or an online store that makes it easier for customers to discover and purchase your products.',
     icon: faCartShopping,
+    iconColor: 'text-green-400',
   },
   {
     title: 'Simplify your business operations',
     description:
       'Develop custom tools and automated workflows that reduce repetitive tasks and help your business operate more efficiently.',
     icon: faGears,
+    iconColor: 'text-gray-400',
   },
 ]
 </script>
@@ -48,7 +52,8 @@ const services = [
       >
         <font-awesome-icon
           :icon="service.icon"
-          class="text-4xl text-orange-400"
+          class="text-4xl"
+          :class="service.iconColor"
           aria-hidden="true"
         />
         <h3 class="text-xl font-semibold">{{ service.title }}</h3>
