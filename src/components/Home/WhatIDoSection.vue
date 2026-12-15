@@ -1,39 +1,59 @@
+<script setup>
+import {
+  faGlobe,
+  faWandMagicSparkles,
+  faCartShopping,
+  faGears,
+} from '@fortawesome/free-solid-svg-icons'
+
+const services = [
+  {
+    title: 'Establish your online presence',
+    description:
+      'Give customers a professional place to discover your business, explore your services and get in touch.',
+    icon: faGlobe,
+  },
+  {
+    title: 'Improve your existing website',
+    description:
+      'Modernize your website with a better design, stronger performance and a more intuitive customer experience.',
+    icon: faWandMagicSparkles,
+  },
+  {
+    title: 'Sell your products online',
+    description:
+      'Create a digital catalog or an online store that makes it easier for customers to discover and purchase your products.',
+    icon: faCartShopping,
+  },
+  {
+    title: 'Simplify your business operations',
+    description:
+      'Develop custom tools and automated workflows that reduce repetitive tasks and help your business operate more efficiently.',
+    icon: faGears,
+  },
+]
+</script>
+
 <template>
-  <section class="bg-[#0d0d0d] px-6 pt-12 pb-20 text-center text-white">
-    <h2 class="mb-12 text-3xl font-extrabold text-orange-400 uppercase sm:text-4xl">What I Do</h2>
+  <section class="w-full bg-[#0d0d0d] px-6 pt-12 pb-20 text-center text-white">
+    <h2 class="mb-12 text-3xl font-extrabold text-orange-400 uppercase sm:text-4xl">
+      What I can do for your business
+    </h2>
 
-    <div class="grid gap-8 md:grid-cols-3">
-      <!-- Frontend -->
-      <div class="flex flex-col items-center space-y-4 rounded-lg bg-[#181818] p-6 shadow-md">
-        <font-awesome-icon :icon="['fab', 'vuejs']" class="text-4xl text-green-400" />
-        <h3 class="text-xl font-semibold">Frontend</h3>
-        <p class="text-sm leading-relaxed text-gray-400">
-          I build responsive, interactive web interfaces using Vue / Nuxt, Tailwind CSS, and modern
-          frontend tools. I focus on clean design, animations, and usability.
-        </p>
-      </div>
-
-      <!-- Backend -->
-      <div class="flex flex-col items-center space-y-4 rounded-lg bg-[#181818] p-6 shadow-md">
-        <font-awesome-icon :icon="['fab', 'python']" class="text-4xl text-white" />
-        <h3 class="text-xl font-semibold">Backend</h3>
-        <p class="text-sm leading-relaxed text-gray-400">
-          I develop secure, efficient backend systems using Django and DRF, managing logic, data
-          validation, and integration with frontend apps.
-        </p>
-      </div>
-
-      <!-- ETL -->
-      <div class="flex flex-col items-center space-y-4 rounded-lg bg-[#181818] p-6 shadow-md">
-        <font-awesome-icon :icon="['fas', 'database']" class="text-4xl text-blue-400" />
-        <h3 class="text-xl font-semibold">ETL Pipelines</h3>
-        <p class="text-sm leading-relaxed text-gray-400">
-          I design and maintain automated ETL workflows using Pandas, PySpark, DBT, SQL, and
-          Databricks, turning raw data into clean, insightful dashboards.
-        </p>
+    <div class="grid gap-8 md:grid-cols-2">
+      <div
+        v-for="service in services"
+        :key="service.title"
+        class="flex flex-col items-center space-y-4 rounded-lg bg-[#181818] p-6 shadow-md"
+      >
+        <font-awesome-icon
+          :icon="service.icon"
+          class="text-4xl text-orange-400"
+          aria-hidden="true"
+        />
+        <h3 class="text-xl font-semibold">{{ service.title }}</h3>
+        <p class="text-sm leading-relaxed text-gray-400">{{ service.description }}</p>
       </div>
     </div>
   </section>
 </template>
-
-<script></script>
