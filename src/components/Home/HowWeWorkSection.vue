@@ -1,42 +1,30 @@
 <script setup>
 import SectionHeading from '@/components/Common/SectionHeading.vue'
-import {
-  faComments,
-  faFileLines,
-  faScrewdriverWrench,
-  faRocket,
-  faLifeRing,
-} from '@fortawesome/free-solid-svg-icons'
 
 const steps = [
   {
     title: 'Discover',
-    icon: faComments,
-    iconColor: 'text-blue-400',
+    image: '/process/discover-minimal.webp',
     description: 'We discuss your business, challenges and goals.',
   },
   {
     title: 'Plan',
-    icon: faFileLines,
-    iconColor: 'text-purple-400',
+    image: '/process/plan-minimal.webp',
     description: 'I recommend a solution and provide a clear proposal.',
   },
   {
     title: 'Build',
-    icon: faScrewdriverWrench,
-    iconColor: 'text-gray-400',
+    image: '/process/build-minimal.webp',
     description: 'I design and develop your website while keeping you informed.',
   },
   {
     title: 'Launch',
-    icon: faRocket,
-    iconColor: 'text-orange-400',
+    image: '/process/launch-minimal.webp',
     description: 'We review, refine and publish the final product.',
   },
   {
     title: 'Support',
-    icon: faLifeRing,
-    iconColor: 'text-green-400',
+    image: '/process/support-minimal.webp',
     description: 'I remain available to help your website evolve.',
   },
 ]
@@ -52,20 +40,26 @@ const steps = [
       <li
         v-for="(step, index) in steps"
         :key="step.title"
-        class="group relative grid grid-cols-[4rem_1fr] gap-5 pb-2 md:flex md:flex-col md:items-center md:gap-4 md:pb-0 md:text-center"
+        class="group relative grid grid-cols-[7rem_1fr] gap-5 pb-2 md:flex md:flex-col md:items-center md:gap-4 md:pb-0 md:text-center"
       >
         <span
           v-if="index < steps.length - 1"
-          class="pointer-events-none absolute top-16 -bottom-6 left-8 w-px bg-white/15 md:top-8 md:right-[calc(-50%-0.625rem)] md:bottom-auto md:left-1/2 md:h-px md:w-auto"
+          class="pointer-events-none absolute top-28 -bottom-6 left-14 w-px bg-white/15 md:top-18 md:right-[calc(-50%-0.625rem)] md:bottom-auto md:left-1/2 md:h-px md:w-auto lg:top-20"
           aria-hidden="true"
         ></span>
-        <span
-          class="relative flex size-16 shrink-0 items-center justify-center bg-[#0d0d0d] text-4xl transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          :class="step.iconColor"
-          aria-hidden="true"
+        <div
+          class="relative flex size-28 shrink-0 items-center justify-center bg-[#0d0d0d] md:size-36 lg:size-40"
         >
-          <font-awesome-icon :icon="step.icon" />
-        </span>
+          <img
+            :src="step.image"
+            alt=""
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </div>
         <div class="pt-1 md:pt-0">
           <h3 class="text-xl font-semibold">{{ step.title }}</h3>
           <p class="mt-2 text-sm leading-relaxed text-gray-400">
