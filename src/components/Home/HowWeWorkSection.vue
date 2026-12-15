@@ -1,25 +1,42 @@
 <script setup>
 import SectionHeading from '@/components/Common/SectionHeading.vue'
+import {
+  faComments,
+  faFileLines,
+  faScrewdriverWrench,
+  faRocket,
+  faLifeRing,
+} from '@fortawesome/free-solid-svg-icons'
 
 const steps = [
   {
     title: 'Discover',
+    icon: faComments,
+    iconColor: 'text-blue-400',
     description: 'We discuss your business, challenges and goals.',
   },
   {
     title: 'Plan',
+    icon: faFileLines,
+    iconColor: 'text-purple-400',
     description: 'I recommend a solution and provide a clear proposal.',
   },
   {
     title: 'Build',
+    icon: faScrewdriverWrench,
+    iconColor: 'text-gray-400',
     description: 'I design and develop your website while keeping you informed.',
   },
   {
     title: 'Launch',
+    icon: faRocket,
+    iconColor: 'text-orange-400',
     description: 'We review, refine and publish the final product.',
   },
   {
     title: 'Support',
+    icon: faLifeRing,
+    iconColor: 'text-green-400',
     description: 'I remain available to help your website evolve.',
   },
 ]
@@ -31,24 +48,25 @@ const steps = [
       How we will work together
     </SectionHeading>
 
-    <ol class="process-circle mx-auto max-w-3xl">
+    <ol class="grid gap-8 md:grid-cols-5 md:gap-5">
       <li
         v-for="(step, index) in steps"
         :key="step.title"
-        class="process-step relative grid grid-cols-[3rem_1fr] gap-5 pb-8 last:pb-0 sm:gap-8"
+        class="group relative grid grid-cols-[4rem_1fr] gap-5 pb-2 md:flex md:flex-col md:items-center md:gap-4 md:pb-0 md:text-center"
       >
         <span
           v-if="index < steps.length - 1"
-          class="absolute top-12 bottom-0 left-6 w-px bg-orange-500/25 md:hidden"
+          class="pointer-events-none absolute top-16 -bottom-6 left-8 w-px bg-white/15 md:top-8 md:right-[calc(-50%-0.625rem)] md:bottom-auto md:left-1/2 md:h-px md:w-auto"
           aria-hidden="true"
         ></span>
         <span
-          class="relative flex size-12 items-center justify-center rounded-full border border-orange-500/40 bg-[#181818] text-lg font-bold text-orange-400"
+          class="relative flex size-16 shrink-0 items-center justify-center bg-[#0d0d0d] text-4xl transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          :class="step.iconColor"
           aria-hidden="true"
         >
-          {{ index + 1 }}
+          <font-awesome-icon :icon="step.icon" />
         </span>
-        <div class="pt-2 md:pt-0">
+        <div class="pt-1 md:pt-0">
           <h3 class="text-xl font-semibold">{{ step.title }}</h3>
           <p class="mt-2 text-sm leading-relaxed text-gray-400">
             {{ step.description }}
@@ -58,60 +76,3 @@ const steps = [
     </ol>
   </section>
 </template>
-
-<style scoped>
-@media (min-width: 768px) {
-  .process-circle {
-    position: relative;
-    aspect-ratio: 1;
-  }
-
-  .process-circle::before {
-    content: '';
-    position: absolute;
-    inset: 18%;
-    border: 1px solid rgb(249 115 22 / 30%);
-    border-radius: 50%;
-  }
-
-  .process-step {
-    position: absolute;
-    left: var(--step-x);
-    top: var(--step-y);
-    display: flex;
-    width: 12rem;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem;
-    background: #0d0d0d;
-    text-align: center;
-    transform: translate(-50%, -50%);
-  }
-
-  .process-step:nth-child(1) {
-    --step-x: 50%;
-    --step-y: 18%;
-  }
-
-  .process-step:nth-child(2) {
-    --step-x: 80.4%;
-    --step-y: 40.1%;
-  }
-
-  .process-step:nth-child(3) {
-    --step-x: 68.8%;
-    --step-y: 75.9%;
-  }
-
-  .process-step:nth-child(4) {
-    --step-x: 31.2%;
-    --step-y: 75.9%;
-  }
-
-  .process-step:nth-child(5) {
-    --step-x: 19.6%;
-    --step-y: 40.1%;
-  }
-}
-</style>
