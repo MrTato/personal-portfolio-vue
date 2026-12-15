@@ -1,4 +1,5 @@
 <script setup>
+import RoundedAnchor from '@/components/Common/RoundedAnchor.vue'
 import RoundedLink from '@/components/Common/RoundedLink.vue'
 
 import { RouterLink } from 'vue-router'
@@ -39,15 +40,16 @@ defineProps({ project: { type: Object, required: true } })
         >
           View Case Study
         </RoundedLink>
-        <a
+        <RoundedAnchor
           :href="project.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-11 items-center rounded-full border border-orange-500 px-5 py-2 text-sm font-semibold text-orange-400 transition hover:bg-orange-500/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+          variant="outline"
+          class="inline-flex min-h-11 items-center px-5 py-2 text-sm font-semibold"
           :aria-label="`Visit ${project.name} website (opens in a new tab)`"
         >
           Visit Website
-        </a>
+        </RoundedAnchor>
       </div>
     </div>
   </article>

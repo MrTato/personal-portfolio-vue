@@ -1,5 +1,7 @@
 <script setup>
-import FeaturedWorkCard from './FeaturedWorkCard.vue'
+import SectionHeading from '@/components/Common/SectionHeading.vue'
+
+import FeaturedWorkCard from '@/components/Projects/FeaturedWorkCard.vue'
 import { projects } from '@/data/projects'
 
 const featuredProjects = projects
@@ -9,12 +11,9 @@ const featuredProjects = projects
 
 <template>
   <section class="w-full max-w-4xl px-6 pb-20 text-white" aria-labelledby="featured-work-heading">
-    <h2
-      id="featured-work-heading"
-      class="mb-12 text-center text-3xl font-extrabold text-orange-400 uppercase sm:text-4xl"
-    >
+    <SectionHeading id="featured-work-heading" class="mb-12 text-center">
       Featured work
-    </h2>
+    </SectionHeading>
     <div class="grid gap-6 md:auto-rows-fr">
       <FeaturedWorkCard
         v-for="project in featuredProjects"

@@ -1,5 +1,7 @@
 <script setup>
-import ServiceCard from './ServiceCard.vue'
+import SectionHeading from '@/components/Common/SectionHeading.vue'
+
+import IconCard from '@/components/Common/IconCard.vue'
 import {
   faGlobe,
   faWandMagicSparkles,
@@ -41,12 +43,10 @@ const services = [
 
 <template>
   <section class="w-full bg-[#0d0d0d] px-6 pt-12 pb-20 text-center text-white">
-    <h2 class="mb-12 text-3xl font-extrabold text-orange-400 uppercase sm:text-4xl">
-      What I can do for your business
-    </h2>
+    <SectionHeading class="mb-12 text-center"> What I can do for your business </SectionHeading>
 
     <div class="grid gap-8 md:grid-cols-2">
-      <ServiceCard v-for="service in services" :key="service.title" :service="service" />
+      <IconCard v-for="service in services" :key="service.title" v-bind="service" />
     </div>
   </section>
 </template>

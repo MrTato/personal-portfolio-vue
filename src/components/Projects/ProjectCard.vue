@@ -1,4 +1,5 @@
 <script setup>
+import TechnologyBadge from '@/components/Common/TechnologyBadge.vue'
 import ProjectPreview from './ProjectPreview.vue'
 
 defineProps({ project: { type: Object, required: true } })
@@ -21,11 +22,9 @@ defineProps({ project: { type: Object, required: true } })
       </h2>
       <p>{{ project.description }}</p>
       <div class="mt-auto flex w-full items-center justify-between gap-2">
-        <ul
-          class="flex flex-wrap gap-2 [&>li]:rounded-[20px] [&>li]:bg-[#292b2c] [&>li]:px-[11px] [&>li]:py-1 [&>li]:text-[11px] max-sm:[&>li]:text-xs"
-        >
+        <ul class="flex flex-wrap gap-2">
           <li v-for="technology in project.technologies" :key="technology">
-            {{ technology }}
+            <TechnologyBadge>{{ technology }}</TechnologyBadge>
           </li>
         </ul>
         <a

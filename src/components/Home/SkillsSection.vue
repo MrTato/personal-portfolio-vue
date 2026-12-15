@@ -1,7 +1,11 @@
+<script setup>
+import SectionHeading from '@/components/Common/SectionHeading.vue'
+</script>
+
 <template>
   <section class="bg-[#0d0d0d] px-6 py-10 text-center text-white">
     <!-- Section Title -->
-    <h2 class="mb-12 text-3xl font-extrabold text-orange-400 uppercase sm:text-4xl">Skills</h2>
+    <SectionHeading class="mb-12 text-center">Skills</SectionHeading>
 
     <div class="mx-auto max-w-3xl space-y-8 text-left">
       <div v-for="(skill, index) in skills" :key="index" class="space-y-2">

@@ -1,3 +1,7 @@
+<script setup>
+import RoundedAnchor from '@/components/Common/RoundedAnchor.vue'
+</script>
+
 <template>
   <section
     class="contact-fire relative isolate flex min-h-[60vh] w-full items-center overflow-hidden px-6 py-16 text-white lg:py-30"
@@ -15,13 +19,13 @@
       </div>
 
       <div class="flex flex-col items-start gap-4">
-        <a
+        <RoundedAnchor
           href="mailto:developer@bayardolopez.com?subject=Portfolio%20Inquiry"
-          class="inline-flex items-center gap-3 rounded-full bg-orange-500 px-7 py-3 font-semibold text-white shadow-lg transition duration-300 hover:bg-orange-600 active:scale-95"
+          class="inline-flex items-center gap-3 px-7 py-3 font-semibold shadow-lg active:scale-95"
         >
           <font-awesome-icon :icon="['fas', 'envelope']" />
           Email Me
-        </a>
+        </RoundedAnchor>
         <a
           href="mailto:developer@bayardolopez.com"
           class="text-lg font-semibold text-white underline decoration-orange-500 underline-offset-6 transition hover:text-orange-400"

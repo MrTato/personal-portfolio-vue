@@ -1,4 +1,5 @@
 <script setup>
+import TechnologyBadge from '@/components/Common/TechnologyBadge.vue'
 defineProps({ job: { type: Object, required: true } })
 </script>
 
@@ -20,12 +21,8 @@ defineProps({ job: { type: Object, required: true } })
       class="flex flex-wrap content-center justify-start gap-2 max-[760px]:gap-2.5"
       :aria-label="`${job.company} technologies`"
     >
-      <li
-        v-for="technology in job.technologies"
-        :key="technology"
-        class="rounded-full border border-[#b85c00] px-2.5 py-[3px] text-xs leading-[1.25] font-semibold"
-      >
-        {{ technology }}
+      <li v-for="technology in job.technologies" :key="technology">
+        <TechnologyBadge>{{ technology }}</TechnologyBadge>
       </li>
     </ul>
   </article>
