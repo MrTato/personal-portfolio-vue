@@ -3,6 +3,7 @@ import HeroSection from '@/components/Home/HeroSection.vue'
 import WhatIDoSection from '@/components/Home/WhatIDoSection.vue'
 import WhyWorkWithMeSection from '@/components/Home/WhyWorkWithMeSection.vue'
 import FeaturedWorkSection from '@/components/Home/FeaturedWorkSection.vue'
+import HowWeWorkSection from '@/components/Home/HowWeWorkSection.vue'
 </script>
 
 <template>
@@ -14,5 +15,7 @@ import FeaturedWorkSection from '@/components/Home/FeaturedWorkSection.vue'
     <FeaturedWorkSection />
 
     <WhyWorkWithMeSection />
+
+    <HowWeWorkSection />
   </section>
 </template>
