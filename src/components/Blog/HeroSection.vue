@@ -23,6 +23,7 @@
         <div
           class="bg-opacity-70 mx-4 max-w-80 rounded-lg bg-black p-6 shadow-2xl backdrop-blur-md sm:mx-8 sm:max-w-md sm:p-8 md:ml-16"
         >
+          <BlogCategoryLabel v-if="slide.category" :category="slide.category" class="mb-3 block" />
           <p class="mb-2 font-mono text-xs tracking-widest text-orange-400 uppercase sm:text-sm">
             <time :datetime="slide.updated_at">{{ slide.updated_at }}</time>
           </p>
@@ -73,9 +74,10 @@
 
 <script>
 import RoundedLink from '@/components/Common/RoundedLink.vue'
+import BlogCategoryLabel from './BlogCategoryLabel.vue'
 
 export default {
-  components: { RoundedLink },
+  components: { RoundedLink, BlogCategoryLabel },
   props: {
     slides: {
       type: Array,

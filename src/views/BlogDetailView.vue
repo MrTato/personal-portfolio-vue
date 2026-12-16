@@ -4,6 +4,7 @@ import { marked } from 'marked'
 import Prism from 'prismjs'
 import BlogDetailLoadingSkeleton from '@/components/Blog/BlogDetailLoadingSkeleton.vue'
 import { getBlogPostBySlug } from '@/data/blogPosts'
+import BlogCategoryLabel from '@/components/Blog/BlogCategoryLabel.vue'
 </script>
 
 <template>
@@ -20,6 +21,7 @@ import { getBlogPostBySlug } from '@/data/blogPosts'
 
       <!-- Blog Post metadata -->
       <div class="mb-6">
+        <BlogCategoryLabel v-if="category" :category="category" class="mb-3 block px-3" />
         <h1
           class="mb-2 flex min-h-fit content-center items-center justify-between bg-orange-500 py-2 pr-8 pl-3 text-2xl font-bold text-white md:text-4xl"
         >
@@ -57,6 +59,7 @@ export default {
   data() {
     return {
       title: '',
+      category: '',
       author: '',
       date: '',
       coverImage: '',
@@ -74,6 +77,7 @@ export default {
       }
 
       this.title = post.title
+      this.category = post.category
       this.date = post.updated_at.split('T')[0]
       this.author = post.author
       this.content = post.content
