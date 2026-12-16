@@ -7,8 +7,8 @@ defineProps({
     type: String,
     default: 'Whether it’s an idea or a full project — I’d love to hear from you.',
   },
-  buttonLabel: { type: String, default: 'Contact Me' },
-  to: { type: [String, Object], default: '/contact' },
+  buttonLabel: { type: String, default: 'Get a Free Quote' },
+  to: { type: [String, Object], default: '/quote' },
 })
 </script>
 

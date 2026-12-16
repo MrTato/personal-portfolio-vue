@@ -101,6 +101,17 @@ npm run build
 npm run lint
 ```
 
+### Quote form
+
+`/quote` submits inquiries through Netlify Forms. `/contact` redirects to `/quote`.
+The hidden form in `index.html` registers the fields at deployment; keep its field names in sync
+with `src/data/quoteForm.js`.
+
+Enable form detection in the Netlify project, deploy, and add an email notification for the
+`project-inquiry` form under **Forms → Form submission notifications**. Send a test inquiry on
+the deployed site and confirm it appears in Netlify and reaches the notification address.
+Plain Vite development and preview servers do not process Netlify submissions.
+
 ## 🧰 Recommended IDE Setup
 
 - [VSCode](https://code.visualstudio.com/)

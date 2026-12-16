@@ -34,6 +34,32 @@
     <link rel="icon" href="/favicon.ico" />
   </head>
   <body>
+    <!-- Static registration for the Vue quote form; Netlify parses this at deploy time. -->
+    <form
+      name="project-inquiry"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="project-inquiry" />
+      <input name="bot-field" />
+      <input type="text" name="full-name" />
+      <input type="text" name="business-name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="url" name="website" />
+      <select name="service">
+        <option value=""></option>
+      </select>
+      <select name="budget">
+        <option value=""></option>
+      </select>
+      <select name="timeline">
+        <option value=""></option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

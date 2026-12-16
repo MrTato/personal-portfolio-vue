@@ -3,7 +3,7 @@ import BlogView from '@/views/BlogView.vue'
 import BlogDetailView from '@/views/BlogDetailView.vue'
 import HomeView from '@/views/HomeView.vue'
 import AboutView from '@/views/AboutView.vue'
-import ContactView from '@/views/ContactView.vue'
+import QuoteView from '@/views/QuoteView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import ExperienceView from '@/views/ExperienceView.vue'
@@ -46,9 +46,14 @@ const router = createRouter({
       component: ExperienceView,
     },
     {
+      path: '/quote',
+      name: 'quote',
+      component: QuoteView,
+    },
+    {
       path: '/contact',
       name: 'contact',
-      component: ContactView,
+      redirect: (to) => ({ name: 'quote', query: to.query, hash: to.hash }),
     },
     {
       path: '/about',

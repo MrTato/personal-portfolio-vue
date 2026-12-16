@@ -24,8 +24,8 @@ import RoundedLink from '@/components/Common/RoundedLink.vue'
           and create something that genuinely works for you.
         </p>
       </div>
-      <RoundedLink to="/contact" class="inline-block px-6 py-3 text-sm font-semibold">
-        Contact Me
+      <RoundedLink to="/quote" class="inline-block px-6 py-3 text-sm font-semibold">
+        Get a Free Quote
       </RoundedLink>
     </div>
 

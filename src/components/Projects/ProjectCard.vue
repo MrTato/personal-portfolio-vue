@@ -17,7 +17,7 @@ defineProps({ project: { type: Object, required: true } })
         <RouterLink
           :to="
             project.invitation
-              ? '/contact'
+              ? '/quote'
               : { name: 'project-detail', params: { slug: project.slug } }
           "
           class="transition-colors hover:text-orange-400"
@@ -36,7 +36,7 @@ defineProps({ project: { type: Object, required: true } })
         <RoundedLink
           :to="
             project.invitation
-              ? '/contact'
+              ? '/quote'
               : { name: 'project-detail', params: { slug: project.slug } }
           "
           class="inline-flex min-h-11 items-center justify-center px-5 py-2 text-sm font-semibold"

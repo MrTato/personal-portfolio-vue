@@ -20,7 +20,7 @@
           >
         </li>
         <li>
-          <RouterLink to="/contact" class="transition hover:text-orange-400">Contact</RouterLink>
+          <RouterLink to="/quote" class="transition hover:text-orange-400">Get a Quote</RouterLink>
         </li>
         <li><RouterLink to="/about" class="transition hover:text-orange-400">About</RouterLink></li>
         <!-- <li>
@@ -64,7 +64,7 @@
     <!-- Contact CTA -->
     <div class="md:col-span-1">
       <h3 class="mb-2 text-xl font-bold text-white">Let’s work together</h3>
-      <RoundedLink to="/contact" class="mt-2 inline-block px-4 py-2" variant="outline">
+      <RoundedLink to="/quote" class="mt-2 inline-block px-4 py-2" variant="outline">
         Get in Touch
       </RoundedLink>
     </div>

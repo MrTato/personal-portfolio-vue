@@ -18,7 +18,7 @@
         </p>
         <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <RoundedLink
-            to="/contact"
+            to="/quote"
             class="inline-flex min-h-12 w-full items-center justify-center px-7 py-3 font-semibold sm:w-auto"
           >
             Get a Free Quote
