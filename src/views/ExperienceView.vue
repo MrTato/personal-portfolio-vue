@@ -1,6 +1,7 @@
 <script setup>
 import ExperienceIntro from '@/components/Experience/ExperienceIntro.vue'
 import ExperienceTimeline from '@/components/Experience/ExperienceTimeline.vue'
+import GitHubActivity from '@/components/Experience/GitHubActivity.vue'
 import { experience } from '@/data/experience'
 </script>
 
@@ -14,6 +15,7 @@ import { experience } from '@/data/experience'
     >
       <ExperienceIntro />
       <ExperienceTimeline :jobs="experience" />
+      <GitHubActivity class="min-[761px]:col-start-2" />
     </div>
   </section>
 </template>

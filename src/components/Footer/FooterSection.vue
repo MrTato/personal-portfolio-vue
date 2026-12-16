@@ -1,9 +1,13 @@
 <template>
-  <div class="gap-8 space-y-10 md:grid md:grid-cols-4 md:space-y-0 md:px-18 lg:w-2/3">
+  <div class="grid w-full max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.25fr]">
     <!-- Bio -->
     <div class="md:col-span-1">
       <h2 class="text-2xl font-bold text-orange-500">Bayardo López</h2>
-      <p class="mt-2 text-sm italic">Web Developer</p>
+      <p class="mt-2 text-sm italic">Independent Software Developer</p>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
+        Helping businesses build an effective online presence through web development and practical
+        digital solutions.
+      </p>
     </div>
 
     <!-- Navigation -->
@@ -69,24 +73,10 @@
       </RoundedLink>
     </div>
 
-    <!-- Full Width Section -->
-    <div class="space-y-6 border-t border-gray-700 pt-6 md:col-span-4">
-      <!-- GitHub Contribution Chart -->
-      <div>
-        <h4 class="mb-2 font-semibold text-orange-400">GitHub Contributions</h4>
-        <img
-          src="https://ghchart.rshah.org/MrTato"
-          alt="GitHub contribution chart for MrTato"
-          class="w-full"
-        />
-      </div>
-
-      <!-- Signature -->
-      <div class="mt-6 text-center">
-        <p class="text-sm text-gray-500">
-          © {{ getCurrentYear }} Bayardo López. All rights reserved.
-        </p>
-      </div>
+    <div class="col-span-full border-t border-gray-700 pt-6 text-center">
+      <p class="text-sm text-gray-500">
+        © {{ getCurrentYear }} Bayardo López. All rights reserved.
+      </p>
     </div>
   </div>
 </template>
@@ -97,15 +87,7 @@ import RoundedLink from '@/components/Common/RoundedLink.vue'
 export default {
   components: { RoundedLink },
   name: 'FooterSection',
-  data() {
-    return {
-      githubUsername: 'MrTato',
-    }
-  },
   computed: {
-    githubChartUrl() {
-      return `https://ghchart.rshah.org/${this.githubUsername}`
-    },
     getCurrentYear() {
       return new Date().getFullYear()
     },
