@@ -7,7 +7,7 @@ import QuoteView from '@/views/QuoteView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import ExperienceView from '@/views/ExperienceView.vue'
-import MaintenanceView from '@/views/MaintenanceView.vue'
+import ServicesView from '@/views/ServicesView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 
 const router = createRouter({
@@ -63,7 +63,7 @@ const router = createRouter({
     {
       path: '/services',
       name: 'services',
-      component: MaintenanceView,
+      component: ServicesView,
     },
     {
       path: '/:pathMatch(.*)*',
