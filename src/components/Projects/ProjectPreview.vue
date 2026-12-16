@@ -1,15 +1,13 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 defineProps({ project: { type: Object, required: true } })
 </script>
 
 <template>
-  <a
-    :href="project.url"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="block h-[190px] overflow-hidden border-b border-[#383838] bg-[#181818] max-sm:h-[220px] min-[1400px]:h-[210px]"
-    tabindex="-1"
-    aria-hidden="true"
+  <RouterLink
+    :to="project.invitation ? '/quote' : { name: 'project-detail', params: { slug: project.slug } }"
+    class="block h-[190px] shrink-0 overflow-hidden border-b border-[#383838] bg-[#181818] max-sm:h-[220px] min-[1400px]:h-[210px]"
+    :aria-label="project.invitation ? 'Get a Free Quote' : `View ${project.name} case study`"
   >
     <img
       :src="project.image"
@@ -18,5 +16,5 @@ defineProps({ project: { type: Object, required: true } })
       decoding="async"
       class="h-full w-full object-cover"
     />
-  </a>
+  </RouterLink>
 </template>

@@ -2,6 +2,13 @@
 import ProjectsIntro from '@/components/Projects/ProjectsIntro.vue'
 import ProjectCard from '@/components/Projects/ProjectCard.vue'
 import { projects } from '@/data/projects'
+
+const invitation = {
+  invitation: true,
+  name: 'Your website goes here.',
+  image: '/projects/coming-soon.svg',
+  description: 'Have something in mind? Let’s build a solution for your business.',
+}
 </script>
 
 <template>
@@ -11,11 +18,9 @@ import { projects } from '@/data/projects'
     <div class="mx-auto max-w-[1200px]">
       <ProjectsIntro />
 
-      <section
-        class="grid grid-cols-3 gap-[22px] max-[1000px]:grid-cols-2 max-sm:grid-cols-1"
-        aria-label="Projects"
-      >
+      <section class="grid auto-rows-fr gap-[22px] md:grid-cols-2" aria-label="Projects">
         <ProjectCard v-for="project in projects" :key="project.slug" :project="project" />
+        <ProjectCard :project="invitation" />
       </section>
     </div>
   </div>

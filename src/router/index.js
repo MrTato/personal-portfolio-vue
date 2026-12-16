@@ -3,10 +3,11 @@ import BlogView from '@/views/BlogView.vue'
 import BlogDetailView from '@/views/BlogDetailView.vue'
 import HomeView from '@/views/HomeView.vue'
 import AboutView from '@/views/AboutView.vue'
-import ContactView from '@/views/ContactView.vue'
+import QuoteView from '@/views/QuoteView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
+import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import ExperienceView from '@/views/ExperienceView.vue'
-import MaintenanceView from '@/views/MaintenanceView.vue'
+import ServicesView from '@/views/ServicesView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 
 const router = createRouter({
@@ -34,14 +35,25 @@ const router = createRouter({
       component: ProjectsView,
     },
     {
+      path: '/projects/:slug',
+      name: 'project-detail',
+      component: ProjectDetailView,
+      props: true,
+    },
+    {
       path: '/experience',
       name: 'experience',
       component: ExperienceView,
     },
     {
+      path: '/quote',
+      name: 'quote',
+      component: QuoteView,
+    },
+    {
       path: '/contact',
       name: 'contact',
-      component: ContactView,
+      redirect: (to) => ({ name: 'quote', query: to.query, hash: to.hash }),
     },
     {
       path: '/about',
@@ -51,7 +63,7 @@ const router = createRouter({
     {
       path: '/services',
       name: 'services',
-      component: MaintenanceView,
+      component: ServicesView,
     },
     {
       path: '/:pathMatch(.*)*',
@@ -62,6 +74,11 @@ const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition
+    } else if (to.hash) {
+      return {
+        el: to.hash,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      }
     } else {
       return { top: 0 }
     }

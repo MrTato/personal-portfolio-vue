@@ -1,10 +1,10 @@
 <script setup>
 import AboutHero from '@/components/About/AboutHero.vue'
 import MyJourney from '@/components/About/MyJourney.vue'
-import WhatIDo from '@/components/About/WhatIDo.vue'
+import MyPhilosophy from '@/components/About/MyPhilosophy.vue'
 import HowIWork from '@/components/About/HowIWork.vue'
 import QuickPersonalBits from '@/components/About/QuickPersonalBits.vue'
-import CtaBanner from '@/components/About/CtaBanner.vue'
+import CtaBanner from '@/components/Common/CtaBanner.vue'
 </script>
 
 <template>
@@ -13,12 +13,12 @@ import CtaBanner from '@/components/About/CtaBanner.vue'
 
     <MyJourney />
 
-    <WhatIDo />
+    <MyPhilosophy />
 
     <HowIWork />
 
     <QuickPersonalBits />
 
-    <CtaBanner />
+    <CtaBanner button-label="Get a Free Quote" />
   </div>
 </template>

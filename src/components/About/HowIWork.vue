@@ -2,7 +2,7 @@
   <section
     class="flex w-screen flex-col items-center justify-center bg-[#181818] px-6 py-16 text-white md:px-12 lg:w-224"
   >
-    <h2 class="mb-16 text-center text-3xl font-bold md:text-4xl">How I Work</h2>
+    <SectionHeading class="mb-16 text-center">What it's like to work with me</SectionHeading>
 
     <div class="hidden gap-4 pr-6 md:grid md:grid-cols-[0.5fr_0.15fr_1fr]">
       <div v-for="(item, index) in values" :key="index" class="contents">
@@ -46,34 +46,37 @@
 </template>
 
 <script>
+import SectionHeading from '@/components/Common/SectionHeading.vue'
+
 export default {
+  components: { SectionHeading },
   data() {
     return {
       values: [
         {
-          title: 'Business-First Thinking',
+          title: 'Your Business Comes First',
           description:
-            'I prioritize real-world business value above everything else. That means solving the right problems first and delivering tools that make a measurable difference.',
+            'I take time to understand your business, customers and goals before recommending a solution. Together, we focus on the improvements that will be most useful to you.',
         },
         {
-          title: 'Agile Process',
+          title: 'A Clear and Collaborative Process',
           description:
-            'I work in short, focused sprints to deliver functional software early and often. I believe in validating through working code and adjusting based on real needs.',
+            'You know what to expect at each stage, with clear next steps and regular opportunities to review progress. Your feedback helps shape the website before it goes live.',
         },
         {
-          title: 'Clear Communication',
+          title: 'Honest and Clear Communication',
           description:
-            'I explain my decisions in plain terms, offer alternatives when needed, and keep regular updates. I believe communication builds trust.',
+            'I explain recommendations in plain language, discuss costs and tradeoffs openly, and keep you informed. You can ask questions and make decisions with a clear understanding of your options.',
         },
         {
-          title: 'Flexible Collaboration',
+          title: 'Solutions That Adapt to Your Needs',
           description:
-            'Whether working independently or alongside a team, I adapt to the needs of each project. I listen carefully, contribute thoughtfully, and stay aligned with the client’s goals.',
+            'I adapt to your priorities, budget and existing tools, whether we work directly or alongside your team. If your needs change, we discuss the options and agree on the next steps together.',
         },
         {
-          title: 'Usability over Perfection',
+          title: 'Practical, Reliable Solutions',
           description:
-            'My focus is on building software that works and delivers value. I prioritize usability, UX, and performance — and polish only what matters most.',
+            'I focus on websites that are easy for customers to use, perform well and support your everyday needs. The goal is a dependable solution that helps your business without unnecessary complexity.',
         },
       ],
     }

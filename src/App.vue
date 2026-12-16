@@ -7,14 +7,16 @@ import FooterSection from './components/Footer/FooterSection.vue'
 </script>
 
 <template>
-  <header
-    class="flex w-full items-center justify-between p-8 md:justify-around md:bg-[#181818] md:p-4"
-  >
-    <SiteLogo />
-    <!-- The mobile nav side bar controls opening and closing the menu -->
-    <MobileNavSideBar />
-    <!-- The desktop nav bar is only visible starting on tablet devices -->
-    <DesktopNavBar />
+  <header class="w-full md:bg-[#181818]">
+    <div
+      class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4 md:min-h-15 md:gap-8 md:px-8 md:py-2.5"
+    >
+      <SiteLogo />
+      <!-- The mobile nav side bar controls opening and closing the menu -->
+      <MobileNavSideBar />
+      <!-- The desktop nav bar is only visible starting on tablet devices -->
+      <DesktopNavBar />
+    </div>
   </header>
   <main class="flex justify-center">
     <RouterView />

@@ -1,29 +1,27 @@
 <template>
-  <div class="gap-8 space-y-10 md:grid md:grid-cols-4 md:space-y-0 md:px-18 lg:w-2/3">
+  <div class="grid w-full max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.25fr]">
     <!-- Bio -->
     <div class="md:col-span-1">
       <h2 class="text-2xl font-bold text-orange-500">Bayardo López</h2>
-      <p class="mt-2 text-sm italic">Web Developer</p>
+      <p class="mt-2 text-sm italic">Independent Software Developer</p>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
+        Helping businesses build an effective online presence through web development and practical
+        digital solutions.
+      </p>
     </div>
 
     <!-- Navigation -->
     <nav aria-label="Footer navigation" class="md:col-span-1">
       <h3 class="mb-2 text-lg font-semibold text-white">Navigation</h3>
       <ul class="space-y-1">
-        <li><RouterLink to="/blog" class="transition hover:text-orange-400">Blog</RouterLink></li>
-        <li>
-          <RouterLink to="/projects" class="transition hover:text-orange-400">Projects</RouterLink>
+        <li v-for="link in navigationLinks" :key="link.to">
+          <RouterLink :to="link.to" class="transition hover:text-orange-400">{{
+            link.label
+          }}</RouterLink>
         </li>
         <li>
-          <RouterLink to="/experience" class="transition hover:text-orange-400">Experience</RouterLink>
+          <RouterLink to="/quote" class="transition hover:text-orange-400">Get a Quote</RouterLink>
         </li>
-        <li>
-          <RouterLink to="/contact" class="transition hover:text-orange-400">Contact</RouterLink>
-        </li>
-        <li><RouterLink to="/about" class="transition hover:text-orange-400">About</RouterLink></li>
-        <!-- <li>
-          <RouterLink to="/services" class="transition hover:text-orange-400">Services</RouterLink>
-        </li> -->
       </ul>
     </nav>
 
@@ -62,48 +60,30 @@
     <!-- Contact CTA -->
     <div class="md:col-span-1">
       <h3 class="mb-2 text-xl font-bold text-white">Let’s work together</h3>
-      <RouterLink
-        to="/contact"
-        class="mt-2 inline-block rounded border border-orange-500 px-4 py-2 text-orange-500 transition hover:bg-orange-500 hover:text-black"
-      >
+      <RoundedLink to="/quote" class="mt-2 inline-block px-4 py-2" variant="outline">
         Get in Touch
-      </RouterLink>
+      </RoundedLink>
     </div>
 
-    <!-- Full Width Section -->
-    <div class="space-y-6 border-t border-gray-700 pt-6 md:col-span-4">
-      <!-- GitHub Contribution Chart -->
-      <div>
-        <h4 class="mb-2 font-semibold text-orange-400">GitHub Contributions</h4>
-        <img
-          src="https://ghchart.rshah.org/MrTato"
-          alt="GitHub contribution chart for MrTato"
-          class="w-full"
-        />
-      </div>
-
-      <!-- Signature -->
-      <div class="mt-6 text-center">
-        <p class="text-sm text-gray-500">
-          © {{ getCurrentYear }} Bayardo López. All rights reserved.
-        </p>
-      </div>
+    <div class="col-span-full border-t border-gray-700 pt-6 text-center">
+      <p class="text-sm text-gray-500">
+        © {{ getCurrentYear }} Bayardo López. All rights reserved.
+      </p>
     </div>
   </div>
 </template>
 
 <script>
+import RoundedLink from '@/components/Common/RoundedLink.vue'
+import { navigationLinks } from '@/data/navigation'
+
 export default {
+  components: { RoundedLink },
   name: 'FooterSection',
   data() {
-    return {
-      githubUsername: 'MrTato',
-    }
+    return { navigationLinks }
   },
   computed: {
-    githubChartUrl() {
-      return `https://ghchart.rshah.org/${this.githubUsername}`
-    },
     getCurrentYear() {
       return new Date().getFullYear()
     },

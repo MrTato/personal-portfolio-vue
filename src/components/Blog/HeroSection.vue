@@ -23,6 +23,7 @@
         <div
           class="bg-opacity-70 mx-4 max-w-80 rounded-lg bg-black p-6 shadow-2xl backdrop-blur-md sm:mx-8 sm:max-w-md sm:p-8 md:ml-16"
         >
+          <BlogCategoryLabel v-if="slide.category" :category="slide.category" class="mb-3 block" />
           <p class="mb-2 font-mono text-xs tracking-widest text-orange-400 uppercase sm:text-sm">
             <time :datetime="slide.updated_at">{{ slide.updated_at }}</time>
           </p>
@@ -33,16 +34,16 @@
             {{ slide.description }}
           </p>
 
-          <RouterLink
+          <RoundedLink
             :to="`/blog/${slide.slug}`"
-            class="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-2 text-sm font-semibold text-white shadow-lg transition duration-300 ease-in-out hover:bg-orange-600 hover:shadow-xl active:scale-95"
+            class="group inline-flex items-center gap-2 px-6 py-2 text-sm font-semibold shadow-lg duration-300 ease-in-out hover:shadow-xl active:scale-95"
           >
             Read Full Post
             <font-awesome-icon
               :icon="['fas', 'arrow-right']"
               class="transition-transform duration-300 group-hover:translate-x-1"
             />
-          </RouterLink>
+          </RoundedLink>
         </div>
       </article>
     </div>
@@ -72,7 +73,11 @@
 </template>
 
 <script>
+import RoundedLink from '@/components/Common/RoundedLink.vue'
+import BlogCategoryLabel from './BlogCategoryLabel.vue'
+
 export default {
+  components: { RoundedLink, BlogCategoryLabel },
   props: {
     slides: {
       type: Array,

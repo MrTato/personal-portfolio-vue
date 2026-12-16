@@ -1,24 +1,23 @@
+<script setup>
+import HeaderLink from './HeaderLink.vue'
+import RoundedLink from '@/components/Common/RoundedLink.vue'
+import { navigationLinks } from '@/data/navigation'
+</script>
+
 <template>
   <nav
-    class="hidden flex-row text-2xl text-orange-500 md:flex md:space-x-3 md:pl-36"
+    class="hidden items-center gap-1 text-base text-orange-500 lg:flex"
     aria-label="Main navigation"
-    role="navigation"
   >
-    <HeaderLink to="/blog">Blog</HeaderLink>
-    <HeaderLink to="/projects">Projects</HeaderLink>
-    <HeaderLink to="/experience">Experience</HeaderLink>
-    <HeaderLink to="/contact">Contact</HeaderLink>
-    <HeaderLink to="/about">About</HeaderLink>
-    <!-- <HeaderLink to="/services">Services</HeaderLink> -->
+    <template v-for="(link, index) in navigationLinks" :key="link.to">
+      <span v-if="index" aria-hidden="true" class="text-gray-500">|</span>
+      <HeaderLink :to="link.to">{{ link.label }}</HeaderLink>
+    </template>
+    <RoundedLink
+      to="/quote"
+      class="ml-4 inline-flex min-h-10 shrink-0 items-center justify-center px-5 py-2 text-sm font-semibold whitespace-nowrap"
+    >
+      Get a Quote
+    </RoundedLink>
   </nav>
 </template>
-
-<script>
-import HeaderLink from '@/components/Header/HeaderLink.vue'
-
-export default {
-  components: {
-    HeaderLink,
-  },
-}
-</script>

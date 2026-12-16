@@ -1,5 +1,5 @@
 <template>
-  <nav class="flex flex-col md:hidden">
+  <nav class="flex flex-col lg:hidden">
     <Transition name="spiral-collapse">
       <BarsButton
         @click="toggleMenu"
