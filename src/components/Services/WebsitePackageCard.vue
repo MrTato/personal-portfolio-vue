@@ -24,10 +24,7 @@ const currency = new Intl.NumberFormat('en-US', {
     <p class="mt-1 text-3xl font-extrabold tracking-tight text-white">
       {{ currency.format(websitePackage.startingPrice) }}
     </p>
-    <p class="mt-5 text-sm leading-relaxed text-gray-200 italic">
-      {{ websitePackage.tagline }}
-    </p>
-    <p class="mt-3 text-sm leading-relaxed text-gray-400">{{ websitePackage.description }}</p>
+    <p class="mt-5 text-sm leading-relaxed text-gray-400">{{ websitePackage.description }}</p>
     <ul class="mt-6 space-y-3 text-sm leading-relaxed text-gray-300">
       <li v-for="feature in websitePackage.features" :key="feature" class="flex items-start gap-3">
         <font-awesome-icon

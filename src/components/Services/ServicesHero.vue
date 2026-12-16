@@ -1,6 +1,4 @@
 <script setup>
-import RoundedLink from '@/components/Common/RoundedLink.vue'
-
 const trustSignals = [
   '6 years of professional experience',
   'Clear scope and pricing before development',
@@ -25,21 +23,6 @@ const trustSignals = [
       bringing your products online, I'll help you find a solution tailored to your business, goals,
       and budget.
     </p>
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-      <RoundedLink
-        :to="{ name: 'services', hash: '#packages' }"
-        class="inline-flex min-h-12 items-center justify-center px-6 py-3 font-semibold"
-      >
-        Explore Packages
-      </RoundedLink>
-      <RoundedLink
-        to="/quote"
-        variant="outline"
-        class="inline-flex min-h-12 items-center justify-center px-6 py-3 font-semibold"
-      >
-        Get a Free Quote
-      </RoundedLink>
-    </div>
     <ul class="mt-8 grid gap-4 border-t border-white/10 pt-6 text-sm text-gray-300 md:grid-cols-3">
       <li v-for="signal in trustSignals" :key="signal" class="flex items-start gap-3">
         <span class="mt-1.5 size-2 shrink-0 rounded-full bg-orange-500" aria-hidden="true"></span>
