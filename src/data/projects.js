@@ -31,9 +31,6 @@ export const projects = [
       ],
       outcome:
         'The company now has a dedicated website where customers can explore its residential, commercial and Airbnb cleaning services. Its content can be updated through a content management system, and the website receives ongoing maintenance and support.',
-      ctaTitle: 'A professional website for your business, too.',
-      ctaDescription:
-        'Let’s discuss how a website could help customers discover your services and get in touch.',
     },
     label: 'Website',
     category: 'Websites',
@@ -50,7 +47,44 @@ export const projects = [
       'Search engine optimization.',
       'Website analytics.',
     ],
-    technologies: ['Nuxt', 'Strapi', 'Netlify'],
+    technologies: [
+      {
+        name: 'Nuxt',
+        logo: '/technologies/nuxt.svg',
+        description:
+          'A framework for building websites and web applications with Vue. It provides the structure for creating pages and the experience visitors interact with.',
+        usage:
+          'Used to build OptimaClean’s responsive website, including its service pages and the customer-facing quote-request experience.',
+        url: 'https://nuxt.com/',
+      },
+      {
+        name: 'Strapi',
+        logo: '/technologies/strapi.svg',
+        description:
+          'A content management system that lets a business manage website content in an editing dashboard, separately from the website’s design.',
+        usage:
+          'Provides the content management system for OptimaClean, making website content available to the Nuxt site and allowing it to be updated through an admin interface.',
+        url: 'https://strapi.io/',
+      },
+      {
+        name: 'Netlify',
+        logo: '/technologies/netlify.svg',
+        description:
+          'A platform for publishing and hosting websites. It makes a website available to visitors online and provides a way to release updated versions as the business grows.',
+        usage:
+          'Used to deploy and host OptimaClean’s public-facing website, providing the online home for its service pages and a place to publish future website updates.',
+        url: 'https://www.netlify.com/',
+      },
+      {
+        name: 'Google Analytics',
+        logo: '/technologies/google-analytics.svg',
+        description:
+          'A website analytics tool that helps businesses understand how visitors find their website and which pages they view, providing insight into how people explore its content.',
+        usage:
+          'Installed on OptimaClean to provide insight into website traffic and how visitors explore its cleaning services, helping the business better understand interest in its website.',
+        url: 'https://marketingplatform.google.com/about/analytics/',
+      },
+    ],
   },
   {
     slug: 'bayardos-kitchen',
@@ -81,16 +115,32 @@ export const projects = [
       ],
       outcome:
         'The result is a working recipe website where readers can explore recipes, adjust servings, convert measurements and print instructions. This independent project demonstrates practical WordPress development through a complete cooking experience.',
-      ctaTitle: 'Have a website idea of your own?',
-      ctaDescription:
-        'Let’s discuss the features that would make your website useful to your customers.',
     },
     label: 'Web App',
     category: 'Web Apps',
     projectType: 'Recipe website',
     description:
       'A recipe website with adjustable servings, measurement conversions, printable recipes, and step-by-step cooking instructions.',
-    technologies: ['WordPress', 'PHP'],
+    technologies: [
+      {
+        name: 'WordPress',
+        logo: '/technologies/wordpress.svg',
+        description:
+          'A website publishing and content management platform with an editing dashboard for managing pages, posts and media.',
+        usage:
+          'Provides the foundation for Bayardo’s Kitchen and the tools to publish and manage its recipe content.',
+        url: 'https://wordpress.org/',
+      },
+      {
+        name: 'PHP',
+        logo: '/technologies/php.svg',
+        description:
+          'A programming language that runs on a web server. It powers WordPress and lets developers customize how a website works.',
+        usage:
+          'Used for the WordPress implementation and custom recipe functionality in Bayardo’s Kitchen.',
+        url: 'https://www.php.net/',
+      },
+    ],
     keyFeatures: [
       'Adjustable servings.',
       'Measurement conversions.',

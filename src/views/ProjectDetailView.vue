@@ -4,9 +4,9 @@ import { RouterLink } from 'vue-router'
 import { getProjectBySlug } from '@/data/projects'
 import NotFoundView from '@/views/NotFoundView.vue'
 import RoundedAnchor from '@/components/Common/RoundedAnchor.vue'
-import TechnologyBadge from '@/components/Common/TechnologyBadge.vue'
-import CtaBanner from '@/components/Common/CtaBanner.vue'
+import ProjectTechnologyCard from '@/components/Projects/ProjectTechnologyCard.vue'
 import SectionHeading from '@/components/Common/SectionHeading.vue'
+import ProjectDetails from '@/components/Projects/ProjectDetails.vue'
 
 const props = defineProps({ slug: { type: String, required: true } })
 const project = computed(() => getProjectBySlug(props.slug))
@@ -51,23 +51,7 @@ const study = computed(() => project.value?.caseStudy)
             {{ project.independent ? 'Project overview' : 'Client overview' }}
           </SectionHeading>
           <p class="leading-[1.8]">{{ study.overview }}</p>
-          <dl
-            v-if="project.industry || project.location || project.projectType"
-            class="mt-5 grid gap-4 rounded-xl bg-[#181818] p-5 sm:grid-cols-3"
-          >
-            <div v-if="project.industry">
-              <dt class="text-sm text-gray-400">Industry</dt>
-              <dd class="mt-1 text-sm text-white">{{ project.industry }}</dd>
-            </div>
-            <div v-if="project.location">
-              <dt class="text-sm text-gray-400">Location</dt>
-              <dd class="mt-1 text-sm text-white">{{ project.location }}</dd>
-            </div>
-            <div v-if="project.projectType">
-              <dt class="text-sm text-gray-400">Project type</dt>
-              <dd class="mt-1 text-sm text-white">{{ project.projectType }}</dd>
-            </div>
-          </dl>
+          <ProjectDetails :project="project" class="mt-5" />
         </section>
         <section aria-labelledby="project-challenge">
           <SectionHeading variant="content" class="mb-4" id="project-challenge"
@@ -136,19 +120,18 @@ const study = computed(() => project.value?.caseStudy)
           <SectionHeading variant="content" class="mb-4" id="project-technologies"
             >Technologies</SectionHeading
           >
-          <ul class="flex flex-wrap gap-2">
-            <li v-for="technology in project.technologies" :key="technology">
-              <TechnologyBadge>{{ technology }}</TechnologyBadge>
+          <ul class="grid gap-5 sm:auto-rows-fr sm:grid-cols-2">
+            <li
+              v-for="technology in project.technologies"
+              :key="technology.name"
+              class="flex [&>article]:w-full"
+            >
+              <ProjectTechnologyCard :technology="technology" />
             </li>
           </ul>
         </section>
       </div>
     </article>
-    <CtaBanner
-      :title="study.ctaTitle"
-      :description="study.ctaDescription"
-      button-label="Get a Free Quote"
-    />
   </div>
   <NotFoundView v-else />
 </template>
