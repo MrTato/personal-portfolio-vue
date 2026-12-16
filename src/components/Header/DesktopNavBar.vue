@@ -6,7 +6,7 @@ import { navigationLinks } from '@/data/navigation'
 
 <template>
   <nav
-    class="hidden items-center text-base text-orange-500 md:flex lg:gap-1"
+    class="hidden items-center gap-1 text-base text-orange-500 lg:flex"
     aria-label="Main navigation"
   >
     <template v-for="(link, index) in navigationLinks" :key="link.to">

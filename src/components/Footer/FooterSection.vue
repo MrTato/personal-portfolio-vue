@@ -14,22 +14,14 @@
     <nav aria-label="Footer navigation" class="md:col-span-1">
       <h3 class="mb-2 text-lg font-semibold text-white">Navigation</h3>
       <ul class="space-y-1">
-        <li><RouterLink to="/blog" class="transition hover:text-orange-400">Blog</RouterLink></li>
-        <li>
-          <RouterLink to="/projects" class="transition hover:text-orange-400">Projects</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/experience" class="transition hover:text-orange-400"
-            >Experience</RouterLink
-          >
+        <li v-for="link in navigationLinks" :key="link.to">
+          <RouterLink :to="link.to" class="transition hover:text-orange-400">{{
+            link.label
+          }}</RouterLink>
         </li>
         <li>
           <RouterLink to="/quote" class="transition hover:text-orange-400">Get a Quote</RouterLink>
         </li>
-        <li><RouterLink to="/about" class="transition hover:text-orange-400">About</RouterLink></li>
-        <!-- <li>
-          <RouterLink to="/services" class="transition hover:text-orange-400">Services</RouterLink>
-        </li> -->
       </ul>
     </nav>
 
@@ -83,10 +75,14 @@
 
 <script>
 import RoundedLink from '@/components/Common/RoundedLink.vue'
+import { navigationLinks } from '@/data/navigation'
 
 export default {
   components: { RoundedLink },
   name: 'FooterSection',
+  data() {
+    return { navigationLinks }
+  },
   computed: {
     getCurrentYear() {
       return new Date().getFullYear()

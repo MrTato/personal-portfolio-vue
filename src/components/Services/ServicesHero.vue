@@ -1,10 +1,9 @@
 <script setup>
-import RoundedAnchor from '@/components/Common/RoundedAnchor.vue'
 import RoundedLink from '@/components/Common/RoundedLink.vue'
 
 const trustSignals = [
   '6 years of professional experience',
-  'English and Spanish communication',
+  'Clear scope and pricing before development',
   'Direct collaboration with your developer',
 ]
 </script>
@@ -27,12 +26,12 @@ const trustSignals = [
       and budget.
     </p>
     <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-      <RoundedAnchor
-        href="#packages"
+      <RoundedLink
+        :to="{ name: 'services', hash: '#packages' }"
         class="inline-flex min-h-12 items-center justify-center px-6 py-3 font-semibold"
       >
         Explore Packages
-      </RoundedAnchor>
+      </RoundedLink>
       <RoundedLink
         to="/quote"
         variant="outline"
