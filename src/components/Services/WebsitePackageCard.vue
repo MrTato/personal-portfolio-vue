@@ -41,7 +41,7 @@ const currency = new Intl.NumberFormat('en-US', {
         <span class="mt-1 block font-semibold text-white">{{ websitePackage.delivery }}</span>
       </p>
       <RoundedLink
-        to="/quote"
+        :to="{ name: 'quote', query: { package: websitePackage.id } }"
         :variant="websitePackage.emphasized ? 'primary' : 'outline'"
         :aria-label="`Get a quote for the ${websitePackage.name} package`"
         class="mt-5 inline-flex min-h-11 w-full items-center justify-center px-5 py-2 text-sm font-semibold"

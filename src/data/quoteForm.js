@@ -1,6 +1,35 @@
+import { websitePackages } from './websitePackages'
+
 export const quoteFormName = 'project-inquiry'
 
+export const packageInquiryDetails = {
+  'essential-website': {
+    service: 'A new website',
+    prompt: 'Tell me about your business and the services you want to introduce.',
+  },
+  'business-website': {
+    service: 'A new website',
+    prompt: 'What services do you offer, and what content would you like to update yourself?',
+  },
+  'product-catalog': {
+    service: 'Product catalog',
+    prompt: 'What products do you sell, and how do customers currently place orders?',
+  },
+  'online-store': {
+    service: 'Online store',
+    prompt: 'What products will you sell, and how do you plan to handle delivery or pickup?',
+  },
+}
+
 export const quoteFields = [
+  {
+    name: 'package',
+    label: 'Package of interest',
+    type: 'select',
+    wide: true,
+    emptyLabel: '',
+    options: websitePackages.map(({ id, name }) => ({ value: id, label: name })),
+  },
   {
     name: 'full-name',
     label: 'Full name',

@@ -1,6 +1,8 @@
 <script setup>
-import { nextTick, onBeforeUnmount, reactive, ref } from 'vue'
-import { quoteFields, quoteFormName } from '@/data/quoteForm'
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { packageInquiryDetails, quoteFields, quoteFormName } from '@/data/quoteForm'
+import { websitePackages } from '@/data/websitePackages'
 import { submitQuoteInquiry } from '@/services/quoteInquiry'
 import { roundedLinkBase, roundedLinkVariants } from '@/components/Common/roundedLinkStyles'
 
@@ -8,6 +10,44 @@ const values = reactive(
   Object.fromEntries([...quoteFields.map(({ name }) => [name, '']), ['bot-field', '']]),
 )
 const status = ref('idle')
+const route = useRoute()
+const router = useRouter()
+const selectedPackage = computed(() => websitePackages.find(({ id }) => id === values.package))
+const projectPrompt = computed(() => packageInquiryDetails[values.package]?.prompt)
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+})
+
+watch(
+  () => route.query.package,
+  (id) => {
+    const validId = websitePackages.some((plan) => plan.id === id) ? id : ''
+    if (values.package === validId) return
+    values.package = validId
+    const details = packageInquiryDetails[validId]
+    if (details) {
+      const preserveRedesign =
+        details.service === 'A new website' && values.service === 'Website redesign'
+      if (!preserveRedesign) values.service = details.service
+    }
+  },
+  { immediate: true },
+)
+
+function changePackage() {
+  const details = packageInquiryDetails[values.package]
+  if (details) {
+    const preserveRedesign =
+      details.service === 'A new website' && values.service === 'Website redesign'
+    if (!preserveRedesign) values.service = details.service
+  }
+  const query = { ...route.query }
+  if (values.package) query.package = values.package
+  else delete query.package
+  router.replace({ query, hash: route.hash })
+}
 const feedback = ref(null)
 let controller
 let timeout
@@ -98,6 +138,15 @@ onBeforeUnmount(() => {
       </div>
       <fieldset :disabled="status === 'submitting'" class="mt-6">
         <legend class="sr-only">Your contact information and project requirements</legend>
+        <div aria-live="polite" aria-atomic="true" class="mb-6">
+          <div v-if="selectedPackage" class="rounded-xl border border-orange-500/30 p-4">
+            <p class="font-semibold text-white">Your starting point: {{ selectedPackage.name }}</p>
+            <p class="mt-2 text-sm leading-relaxed text-gray-300">
+              Starting at {{ currency.format(selectedPackage.startingPrice) }} · Estimated delivery:
+              {{ selectedPackage.delivery }}
+            </p>
+          </div>
+        </div>
         <div class="grid gap-5 sm:grid-cols-2">
           <div
             v-for="field in quoteFields"
@@ -116,12 +165,20 @@ onBeforeUnmount(() => {
               :name="field.name"
               :required="field.required"
               :class="controlClass"
+              @change="field.name === 'package' && changePackage()"
             >
               <option value="" :disabled="field.required">
-                {{ field.required ? 'Select an option' : 'Select an option (optional)' }}
+                {{
+                  field.emptyLabel ??
+                  (field.required ? 'Select an option' : 'Select an option (optional)')
+                }}
               </option>
-              <option v-for="option in field.options" :key="option" :value="option">
-                {{ option }}
+              <option
+                v-for="option in field.options"
+                :key="option.value || option"
+                :value="option.value || option"
+              >
+                {{ option.label || option }}
               </option>
             </select>
             <textarea
@@ -131,6 +188,8 @@ onBeforeUnmount(() => {
               :name="field.name"
               :required="field.required"
               :maxlength="field.maxLength"
+              :placeholder="projectPrompt"
+              :aria-describedby="projectPrompt ? 'quote-project-prompt' : undefined"
               rows="6"
               :class="[controlClass, 'min-h-36 resize-y']"
             ></textarea>
@@ -146,6 +205,13 @@ onBeforeUnmount(() => {
               :maxlength="field.maxLength"
               :class="controlClass"
             />
+            <p
+              v-if="field.type === 'textarea' && projectPrompt"
+              id="quote-project-prompt"
+              class="mt-2 text-sm leading-relaxed text-gray-400"
+            >
+              {{ projectPrompt }}
+            </p>
           </div>
         </div>
         <button
