@@ -19,6 +19,6 @@ import CtaBanner from '@/components/Common/CtaBanner.vue'
 
     <QuickPersonalBits />
 
-    <CtaBanner />
+    <CtaBanner button-label="Get a Free Quote" />
   </div>
 </template>
