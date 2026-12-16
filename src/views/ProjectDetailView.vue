@@ -51,7 +51,11 @@ const study = computed(() => project.value?.caseStudy)
             {{ project.independent ? 'Project overview' : 'Client overview' }}
           </SectionHeading>
           <p class="leading-[1.8]">{{ study.overview }}</p>
-          <ProjectDetails :project="project" class="mt-5" />
+          <ProjectDetails
+            v-if="project.industry || project.location || project.projectType"
+            :project="project"
+            class="mt-5"
+          />
         </section>
         <section aria-labelledby="project-challenge">
           <SectionHeading variant="content" class="mb-4" id="project-challenge"

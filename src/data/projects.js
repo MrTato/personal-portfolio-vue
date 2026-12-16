@@ -118,7 +118,6 @@ export const projects = [
     },
     label: 'Web App',
     category: 'Web Apps',
-    projectType: 'Recipe website',
     description:
       'A recipe website with adjustable servings, measurement conversions, printable recipes, and step-by-step cooking instructions.',
     technologies: [
